@@ -254,6 +254,9 @@
   }
 
   function initCatalog() {
+    // Vindo de outra página (ex.: produto.html): index.html?categoria=polos#colecao
+    const fromUrl = new URLSearchParams(location.search).get("categoria");
+    if (fromUrl) catalog.filter = CATEGORIES.some((c) => c.id === fromUrl) ? fromUrl : "todos";
     renderFilters();
     renderCatalog();
     $("[data-filters]").addEventListener("click", (e) => {
