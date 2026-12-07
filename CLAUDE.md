@@ -1,0 +1,58 @@
+# ESSENZA — Briefing do site
+
+Site de apresentação para a **Essenza**, marca de roupa masculina premium.
+Objetivo agora: um site bonito para apresentar ao cliente. O painel administrativo é outro projeto, feito depois.
+
+## Arquivos de referência
+- `referencias/layout-referencia.jpg` — **referência de layout**. Seguir a estrutura e o clima (fundo preto, dourado/bege, fotos escuras, tipografia serifada elegante).
+- `referencias/logo-original.jpg` — logo original enviado pelo cliente.
+- `assets/logo.jpg` — logo recortado (emblema "E" + "ESSENZA", fundo preto).
+- `assets/emblem.jpg` — só o emblema "E" (para header, favicon e marca d'água).
+- Os logos têm fundo preto: em fundo escuro usar `mix-blend-mode: screen` para o preto sumir.
+
+## Identidade visual
+- Fundo: preto profundo (#0b0b0b / #111) com seções alternando tons de preto e grafite.
+- Destaque: dourado/bege do logo (aprox. #C8A96A, #D9C29A, #B8935A). Botões dourados com texto escuro.
+- Títulos: serifada elegante (ex.: Cormorant Garamond ou Playfair Display), caixa alta com letter-spacing nos rótulos.
+- Texto: sans-serif limpa (ex.: Jost, Montserrat ou Inter).
+- Clima: luxo, atemporal, minimalista. Muito respiro, linhas finas douradas, animações suaves.
+- Idioma: **português do Brasil**. Preços em **R$**.
+
+## Pedido especial do cliente: topo "vivo"
+O cliente quer **algo no topo que fique se mexendo / passando**. Fazer:
+1. **Barra de anúncios** fininha no topo com texto passando em loop (marquee): "Nova coleção disponível • Envio para todo o Brasil • Parcele em até 6x sem juros • Atendimento pelo WhatsApp".
+2. **Hero em slideshow**: 3 slides trocando sozinhos (a cada ~5s) com efeito de zoom lento (Ken Burns), texto entrando com fade, indicadores/barra de progresso.
+3. Opcional: uma faixa de palavras passando entre seções (ALFAIATARIA • ELEGÂNCIA • ESSÊNCIA • ATEMPORAL).
+
+## Estrutura das seções (baseada na referência)
+1. Barra de anúncios animada
+2. Header fixo: logo no centro ou à esquerda, menu (Início, Coleção, Categorias, Sobre, Contato), ícone do WhatsApp; menu hambúrguer no celular
+3. Hero slideshow ("Atemporal por natureza" / "Elegância em cada detalhe" / botão "Ver coleção")
+4. Faixa de diferenciais: Tecidos premium • Design atemporal • Envio para todo o Brasil
+5. Categorias: Camisas Sociais, Camisas, Polos, Calças de Alfaiataria, Acessórios
+6. Lançamentos (grade de produtos com filtro por categoria)
+7. Banner de coleção em destaque ("Leve. Refinado. Atemporal.")
+8. Mais vendidos
+9. Acessórios em destaque: relógios, pulseiras, cintos
+10. Bloco "Estilo" / guia (3 cards, opcional)
+11. Faixa dourada: "Entre para a lista VIP" (nome + WhatsApp)
+12. Rodapé: logo, links, Instagram, WhatsApp, direitos
+13. Botão flutuante do WhatsApp
+
+## Produtos (provisórios — o cliente ainda vai mandar a lista real)
+Categorias: camisa social, camisa, polo (inclusive uma polo que a marca fabrica), calça de alfaiataria, relógio, pulseira, cinto. Pode ter mais categorias depois.
+- Criar uns 12 a 16 produtos de exemplo com nome, preço em R$, cores e tamanhos.
+- Deixar os produtos num arquivo de dados separado (ex.: `js/products.js` ou JSON) para trocar fácil depois e para o futuro painel alimentar.
+- Ainda **não há fotos**: usar placeholders elegantes (fundo escuro com gradiente + ilustração/ícone dourado da peça) e deixar o campo de imagem pronto para receber a foto real.
+
+## Vendas: catálogo + WhatsApp
+- Sem carrinho/checkout por enquanto.
+- Cada produto abre um detalhe (modal) com escolha de cor e tamanho e botão **"Pedir no WhatsApp"**, que abre `https://wa.me/NUMERO?text=...` já com nome, cor, tamanho e preço da peça.
+- Número do WhatsApp e @ do Instagram ainda não existem: deixar num `CONFIG` fácil de trocar (`whatsapp: "5500000000000"`).
+
+## Técnico
+- HTML, CSS e JavaScript puro, sem build (abre direto no navegador e funciona no GitHub Pages ou na Vercel).
+- Totalmente responsivo, pensado primeiro pro celular.
+- Animações leves de entrada ao rolar a página; respeitar `prefers-reduced-motion`.
+- SEO básico: title, meta description, Open Graph, favicon com o emblema.
+- Código organizado: `index.html`, `css/`, `js/`, `assets/`.
