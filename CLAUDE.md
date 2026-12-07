@@ -47,7 +47,18 @@ Categorias: camisa social, camisa, polo (inclusive uma polo que a marca fabrica)
 
 ## Vendas: catálogo + WhatsApp
 - Sem carrinho/checkout por enquanto.
-- Cada produto abre um detalhe (modal) com escolha de cor e tamanho e botão **"Pedir no WhatsApp"**, que abre `https://wa.me/NUMERO?text=...` já com nome, cor, tamanho e preço da peça.
+- Clicar numa peça abre a **página de produto** `produto.html?id=ID-DA-PEÇA` (não é mais modal).
+
+## Página de produto (`produto.html`, `css/produto.css`, `js/produto.js`)
+Referência: `referencias/pagina-produto-referencia.jpg` (estrutura), adaptada ao visual preto e dourado.
+- Galeria: miniaturas na lateral (desktop) / embaixo (celular), foto grande com setas, swipe e zoom em tela cheia.
+  Usa `images: [...]` do produto quando houver fotos reais; senão `image`; senão 4 ilustrações provisórias.
+- Selos (Lançamento, Mais vendido, badge), nome, preço, preço "de" com % OFF, parcelamento.
+- Cor (troca a imagem), tamanho, guia de medidas (janela), quantidade, favoritar (salvo no navegador).
+- Botão **"Pedir no WhatsApp"** com nome, cor, tamanho, quantidade, valor e link da peça. Sem tamanho escolhido, avisa.
+- Selos de confiança, abas (Detalhes, Tecido e cuidados, Medidas, Envio e trocas) + banner de destaque.
+- "Você também pode gostar" (mesma categoria, depois mais vendidos).
+- No celular, barra fixa com preço e botão de pedido quando o botão principal sai da tela.
 - Número do WhatsApp e @ do Instagram ainda não existem: deixar num `CONFIG` fácil de trocar (`whatsapp: "5500000000000"`).
 
 ## Técnico

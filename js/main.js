@@ -175,7 +175,7 @@
         </div>
         <div class="product-card__info">
           <p class="product-card__cat">${escapeHTML(categoryName(p.category))}</p>
-          <h3 class="product-card__name"><button type="button" data-open="${p.id}">${escapeHTML(p.name)}</button></h3>
+          <h3 class="product-card__name"><a href="produto.html?id=${encodeURIComponent(p.id)}">${escapeHTML(p.name)}</a></h3>
           <p class="product-card__price">
             ${p.oldPrice ? `<s>${fmt(p.oldPrice)}</s>` : ""}${fmt(p.price)}
             <span>ou ${CONFIG.installments}x de ${fmt(p.price / CONFIG.installments)}</span>
@@ -321,168 +321,13 @@
   }
 
   /* ------------------------------------------------------------
-   * Modal de produto + pedido no WhatsApp
+   * Produto: cada card leva para produto.html?id=...
+   * (o link do nome cobre o card inteiro). Links antigos #peca-ID
+   * são redirecionados para a página da peça.
    * ------------------------------------------------------------ */
-  const modal = { el: null, content: null, product: null, color: null, size: null, lastFocus: null };
-
-  function orderMessage() {
-    const p = modal.product;
-    return [
-      "Olá! Tenho interesse nesta peça da Essenza:",
-      "",
-      `*${p.name}*`,
-      `Cor: ${modal.color.name}`,
-      `Tamanho: ${modal.size}`,
-      `Preço: ${fmt(p.price)}`,
-      "",
-      "Ainda está disponível?"
-    ].join("\n");
-  }
-
-  function renderModal() {
-    const p = modal.product;
-    modal.content.innerHTML = `
-      <div class="modal__media" style="--tint:${modal.color.hex}" data-modal-media>${mediaHTML(p, modal.color.hex)}</div>
-      <div class="modal__body">
-        <p class="eyebrow">${escapeHTML(categoryName(p.category))}${p.badge ? ` · ${escapeHTML(p.badge)}` : ""}</p>
-        <h2 class="modal__title" id="modal-title">${escapeHTML(p.name)}</h2>
-        <p class="modal__price">${p.oldPrice ? `<s>${fmt(p.oldPrice)}</s>` : ""}${fmt(p.price)}</p>
-        <p class="modal__installments">ou ${CONFIG.installments}x de ${fmt(p.price / CONFIG.installments)} sem juros</p>
-        <p class="modal__desc">${escapeHTML(p.description)}</p>
-
-        <fieldset class="option">
-          <legend>Cor: <strong data-color-label>${escapeHTML(modal.color.name)}</strong></legend>
-          <div class="option__list">
-            ${p.colors.map((c, i) => `
-              <label class="color-opt" title="${escapeHTML(c.name)}">
-                <input type="radio" name="cor" value="${i}" ${c === modal.color ? "checked" : ""}>
-                <span style="--c:${c.hex}"></span><span class="sr-only">${escapeHTML(c.name)}</span>
-              </label>`).join("")}
-          </div>
-        </fieldset>
-
-        <fieldset class="option">
-          <legend>Tamanho${modal.size ? `: <strong>${escapeHTML(modal.size)}</strong>` : ""}</legend>
-          <div class="option__list">
-            ${p.sizes.map((s) => `
-              <label class="size-opt">
-                <input type="radio" name="tamanho" value="${escapeHTML(s)}" ${s === modal.size ? "checked" : ""}>
-                <span>${escapeHTML(s)}</span>
-              </label>`).join("")}
-          </div>
-          <p class="option__hint" data-size-hint role="alert"></p>
-        </fieldset>
-
-        <a class="btn btn--gold btn--block btn--wa" href="#" target="_blank" rel="noopener" data-order>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.25 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
-          Pedir no WhatsApp
-        </a>
-
-        <ul class="modal__details">
-          ${p.details.map((d) => `<li>${escapeHTML(d)}</li>`).join("")}
-        </ul>
-        <p class="modal__note">Envio para todo o Brasil · Trocas facilitadas · Atendimento humano</p>
-      </div>`;
-    updateOrderLink();
-  }
-
-  function updateOrderLink() {
-    const btn = $("[data-order]", modal.content);
-    btn.href = modal.size ? waLink(orderMessage()) : "#";
-    btn.classList.toggle("is-disabled", !modal.size);
-  }
-
-  function openModal(id, opener) {
-    const p = PRODUCTS.find((x) => x.id === id);
-    if (!p) return;
-    modal.product = p;
-    modal.color = p.colors[0];
-    modal.size = p.sizes.length === 1 ? p.sizes[0] : null;
-    modal.lastFocus = opener || document.activeElement;
-    renderModal();
-
-    modal.el.hidden = false;
-    document.body.classList.add("modal-open");
-    requestAnimationFrame(() => modal.el.classList.add("is-open"));
-    $(".modal__dialog", modal.el).focus();
-    history.replaceState(null, "", `#peca-${p.id}`);
-  }
-
-  function closeModal() {
-    if (modal.el.hidden) return;
-    modal.el.classList.remove("is-open");
-    document.body.classList.remove("modal-open");
-    const done = () => { modal.el.hidden = true; };
-    if (reduceMotion.matches) done(); else setTimeout(done, 350);
-    history.replaceState(null, "", location.pathname + location.search);
-    if (modal.lastFocus && modal.lastFocus.focus) modal.lastFocus.focus({ preventScroll: true });
-  }
-
-  function initModal() {
-    modal.el = $("[data-modal]");
-    modal.content = $("[data-modal-content]");
-
-    // Abrir: clique em qualquer lugar do card
-    document.addEventListener("click", (e) => {
-      const card = e.target.closest(".product-card");
-      if (!card) return;
-      openModal(card.dataset.product, $("[data-open]", card));
-    });
-
-    modal.el.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeModal(); });
-
-    modal.content.addEventListener("change", (e) => {
-      const input = e.target;
-      if (input.name === "cor") {
-        modal.color = modal.product.colors[Number(input.value)];
-        $("[data-color-label]", modal.content).textContent = modal.color.name;
-        const media = $("[data-modal-media]", modal.content);
-        media.style.setProperty("--tint", modal.color.hex);
-        if (!modal.product.image) media.innerHTML = mediaHTML(modal.product, modal.color.hex);
-      }
-      if (input.name === "tamanho") {
-        modal.size = input.value;
-        input.closest("fieldset").querySelector("legend").innerHTML = `Tamanho: <strong>${escapeHTML(modal.size)}</strong>`;
-        $("[data-size-hint]", modal.content).textContent = "";
-      }
-      updateOrderLink();
-    });
-
-    modal.content.addEventListener("click", (e) => {
-      const order = e.target.closest("[data-order]");
-      if (order && !modal.size) {
-        e.preventDefault();
-        const hint = $("[data-size-hint]", modal.content);
-        hint.textContent = "Escolha um tamanho para continuar.";
-        const list = hint.previousElementSibling;
-        list.classList.remove("shake"); void list.offsetWidth; list.classList.add("shake");
-        $("input[name=tamanho]", modal.content).focus();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (modal.el.hidden) return;
-      if (e.key === "Escape") closeModal();
-      if (e.key === "Tab") trapFocus(e);
-    });
-
-    // Link direto para uma peça: site.com/#peca-polo-essenza
+  function initProductLinks() {
     const match = location.hash.match(/^#peca-(.+)$/);
-    if (match) openModal(decodeURIComponent(match[1]));
-  }
-
-  function trapFocus(e) {
-    const focusables = $$('a[href], button, input, [tabindex]:not([tabindex="-1"])', modal.el)
-      .filter((el) => !el.disabled && el.offsetParent !== null);
-    if (!focusables.length) return;
-    // Radios do mesmo grupo: só o marcado (ou o primeiro) entra no Tab
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === $(".modal__dialog", modal.el))) {
-      e.preventDefault(); last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault(); first.focus();
-    }
+    if (match) location.replace(`produto.html?id=${match[1]}`);
   }
 
   /* ------------------------------------------------------------
@@ -558,7 +403,7 @@
   initBestsellers();
   initAccessories();
   renderGuideArt();
-  initModal();
+  initProductLinks();
   initVip();
   initReveal();
 })();

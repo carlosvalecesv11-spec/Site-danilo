@@ -727,10 +727,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .product-card__info { padding-top: 0.9rem; }
 .product-card__cat { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .product-card__name { font-family: var(--sans); font-weight: 400; font-size: 0.95rem; line-height: 1.35; margin: 0.2rem 0 0.35rem; }
-.product-card__name button { text-align: left; }
-.product-card__name button::after { content: ""; position: absolute; inset: 0; }
-.product-card__name button:focus-visible { outline: 0; }
-.product-card:has(button:focus-visible) .product-card__media { outline: 1px solid var(--gold); outline-offset: 3px; }
+.product-card__name a, .product-card__name button { text-align: left; }
+.product-card__name a::after, .product-card__name button::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.product-card__name a:focus-visible, .product-card__name button:focus-visible { outline: 0; }
+.product-card:has(a:focus-visible, button:focus-visible) .product-card__media { outline: 1px solid var(--gold); outline-offset: 3px; }
 
 .product-card__price { color: var(--gold-light); font-size: 0.98rem; font-weight: 400; }
 .product-card__price s, .modal__price s { color: var(--muted); font-size: 0.8em; margin-right: 0.5rem; }
