@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essenza | Moda Masculina Premium</title>
+  <meta name="description" content="Essenza — moda masculina premium. Camisas sociais, polos, calças de alfaiataria e acessórios com design atemporal. Envio para todo o Brasil e atendimento pelo WhatsApp.">
+  <meta name="theme-color" content="#0b0b0b">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Essenza">
+  <meta property="og:title" content="Essenza | Moda Masculina Premium">
+  <meta property="og:description" content="Atemporal por natureza. Camisas, polos, alfaiataria e acessórios com acabamento premium.">
+  <meta property="og:image" content="assets/logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/emblem.png">
+  <link rel="apple-touch-icon" href="assets/emblem.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Gradientes compartilhados pelas ilustrações das peças -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+        <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".38"/>
+      </linearGradient>
+      <g id="hang">
+                <path d="M0 0 V-10 q0-8 7-8 q7 0 7 6" fill="none"/>
+                <path d="M0 0 L-30 16 L30 16 Z" fill="none"/>
+                <path class="tone" style="fill:var(--tone)" d="M-14 12 L-34 22 L-42 60 L-36 210 L36 210 L42 60 L34 22 L14 12 Q0 18 -14 12 Z"/>
+                <path d="M-14 12 L-8 30 L0 22 L8 30 L14 12 M0 22 V210" fill="none"/>
+              </g>
+      <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- 1. Barra de anúncios -->
+  <div class="announce" role="region" aria-label="Avisos">
+    <div class="marquee" data-marquee>
+      <ul class="marquee__group">
+        <li>Nova coleção disponível</li>
+        <li>Envio para todo o Brasil</li>
+        <li>Parcele em até 6x sem juros</li>
+        <li>Atendimento pelo WhatsApp</li>
+        <li>Nova coleção disponível</li>
+        <li>Envio para todo o Brasil</li>
+        <li>Parcele em até 6x sem juros</li>
+        <li>Atendimento pelo WhatsApp</li>
+      </ul>
+      <ul class="marquee__group" aria-hidden="true">
+        <li>Nova coleção disponível</li>
+        <li>Envio para todo o Brasil</li>
+        <li>Parcele em até 6x sem juros</li>
+        <li>Atendimento pelo WhatsApp</li>
+        <li>Nova coleção disponível</li>
+        <li>Envio para todo o Brasil</li>
+        <li>Parcele em até 6x sem juros</li>
+        <li>Atendimento pelo WhatsApp</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. Header -->
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <button class="header__burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="header__logo" href="#inicio" aria-label="Essenza — início">
+        <img src="assets/logo.png" alt="Essenza" width="400" height="187">
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Menu principal" data-menu>
+        <ul class="nav__list">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#colecao">Coleção</a></li>
+          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <div class="nav__extra">
+          <img src="assets/emblem.png" alt="" class="nav__emblem" width="130" height="102">
+          <a class="btn btn--gold" data-wa href="#">Falar no WhatsApp</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <a class="icon-btn" data-ig href="#" target="_blank" rel="noopener" aria-label="Instagram da Essenza">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" class="fill"/></svg>
+        </a>
+        <a class="icon-btn icon-btn--wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.25 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 3. Hero slideshow -->
+    <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques da Essenza" data-hero>
+      <!--
+        Para usar fotos reais: dentro de cada .hero__media, troque o <svg> por
+        <img src="assets/hero-1.jpg" alt="" class="hero__photo">
+      -->
+      <div class="hero__slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 3" style="--kb-x:-2%;--kb-y:-1%">
+        <div class="hero__media hero__media--1">
+          <svg class="hero__art" viewBox="0 0 400 500" aria-hidden="true">
+            <ellipse cx="200" cy="482" rx="150" ry="12" fill="url(#floor)" stroke="none"/>
+            <path d="M200 42 V30 q0-12 11-12 q11 0 11 10 q0 8-9 11"/>
+            <path d="M200 42 L92 96 Q84 101 94 102 L306 102 Q316 101 308 96 Z"/>
+            <path class="hero__art-fill" d="M140 92 L97 108 Q81 116 79 136 L62 398 L96 404 L112 200 L113 470 L287 470 L288 200 L304 404 L338 398 L321 136 Q319 116 303 108 L260 92 Q200 112 140 92 Z"/>
+            <path d="M175 100 L200 132 L225 100"/>
+            <path d="M194 130 L206 130 L204 142 L196 142 Z M196 142 L189 262 L200 282 L211 262 L204 142"/>
+            <path d="M140 92 L168 160 L154 174 L200 300 M260 92 L232 160 L246 174 L200 300"/>
+            <path d="M200 300 L200 470"/>
+            <circle cx="200" cy="332" r="5"/><circle cx="200" cy="382" r="5"/>
+            <path d="M124 362 L174 362 M226 362 L276 362 M236 212 L272 207"/>
+            <path d="M112 200 L118 140 M288 200 L282 140" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="container hero__content">
+          <p class="eyebrow hero__anim" style="--d:0s">Nova coleção</p>
+          <h1 class="hero__title hero__anim" style="--d:.12s">Atemporal<br>por natureza</h1>
+          <p class="hero__text hero__anim" style="--d:.24s">Peças essenciais com acabamento premium, feitas para o guarda-roupa do homem moderno.</p>
+          <div class="hero__anim" style="--d:.36s"><a class="btn btn--gold" href="#colecao">Ver coleção <span class="btn__arrow" aria-hidden="true"></span></a></div>
+        </div>
+      </div>
+
+      <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="2 de 3" style="--kb-x:2%;--kb-y:1%">
+        <div class="hero__media hero__media--2">
+          <svg class="hero__art hero__art--rack" viewBox="0 0 520 420" aria-hidden="true">
+            <ellipse cx="260" cy="408" rx="230" ry="10" fill="url(#floor)" stroke="none"/>
+            <path d="M40 60 H480 M50 60 V400 M470 60 V400 M30 400 H90 M430 400 H500"/>
+            <use href="#hang" x="120" y="78" style="--tone:#0f0f0f"/>
+            <use href="#hang" x="185" y="78" style="--tone:#2b2a28"/>
+            <use href="#hang" x="250" y="78" style="--tone:#6b5a45"/>
+            <use href="#hang" x="315" y="78" style="--tone:#b49c78"/>
+            <use href="#hang" x="380" y="78" style="--tone:#d9c9ab"/>
+          </svg>
+        </div>
+        <div class="container hero__content">
+          <p class="eyebrow hero__anim" style="--d:0s">Alfaiataria &amp; camisaria</p>
+          <h2 class="hero__title hero__anim" style="--d:.12s">Elegância em<br>cada detalhe</h2>
+          <p class="hero__text hero__anim" style="--d:.24s">Tecidos selecionados, caimento preciso e acabamento que se percebe de perto.</p>
+          <div class="hero__anim" style="--d:.36s"><a class="btn btn--gold" href="#colecao">Ver coleção <span class="btn__arrow" aria-hidden="true"></span></a></div>
+        </div>
+      </div>
+
+      <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="3 de 3" style="--kb-x:-1%;--kb-y:2%">
+        <div class="hero__media hero__media--3">
+          <svg class="hero__art hero__art--watch" viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <path id="tick" d="M200 112 V124"/>
+            </defs>
+            <path class="hero__art-fill" d="M158 112 L166 6 H234 L242 112 Z M158 288 L166 394 H234 L242 288 Z"/>
+            <path d="M172 20 H228 M172 380 H228" opacity=".4"/>
+            <circle cx="200" cy="200" r="104" class="hero__art-case"/>
+            <circle cx="200" cy="200" r="92"/>
+            <circle cx="200" cy="200" r="60" opacity=".25"/>
+            <rect x="302" y="190" width="14" height="20" rx="3"/>
+            <use href="#tick"/><use href="#tick" transform="rotate(30 200 200)"/><use href="#tick" transform="rotate(60 200 200)"/>
+            <use href="#tick" transform="rotate(90 200 200)"/><use href="#tick" transform="rotate(120 200 200)"/><use href="#tick" transform="rotate(150 200 200)"/>
+            <use href="#tick" transform="rotate(180 200 200)"/><use href="#tick" transform="rotate(210 200 200)"/><use href="#tick" transform="rotate(240 200 200)"/>
+            <use href="#tick" transform="rotate(270 200 200)"/><use href="#tick" transform="rotate(300 200 200)"/><use href="#tick" transform="rotate(330 200 200)"/>
+            <path class="hero__hand hero__hand--h" d="M200 200 L200 142"/>
+            <path class="hero__hand hero__hand--m" d="M200 200 L200 118"/>
+            <circle cx="200" cy="200" r="5" class="dot"/>
+            <text x="200" y="250" text-anchor="middle" class="hero__art-text">ESSENZA</text>
+          </svg>
+        </div>
+        <div class="container hero__content">
+          <p class="eyebrow hero__anim" style="--d:0s">Acessórios</p>
+          <h2 class="hero__title hero__anim" style="--d:.12s">O detalhe que<br>assina o visual</h2>
+          <p class="hero__text hero__anim" style="--d:.24s">Relógios, pulseiras e cintos que completam a presença com discrição e personalidade.</p>
+          <div class="hero__anim" style="--d:.36s"><a class="btn btn--gold" href="#acessorios">Ver acessórios <span class="btn__arrow" aria-hidden="true"></span></a></div>
+        </div>
+      </div>
+
+      <div class="hero__controls container">
+        <div class="hero__counter" aria-hidden="true"><span data-hero-current>01</span> / 03</div>
+        <div class="hero__dots" role="tablist" aria-label="Escolher slide">
+          <button class="hero__dot is-active" type="button" role="tab" aria-selected="true" aria-label="Slide 1"><span class="hero__dot-fill"></span></button>
+          <button class="hero__dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2"><span class="hero__dot-fill"></span></button>
+          <button class="hero__dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3"><span class="hero__dot-fill"></span></button>
+        </div>
+        <div class="hero__arrows">
+          <button class="arrow-btn" type="button" data-hero-prev aria-label="Slide anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+          <button class="arrow-btn" type="button" data-hero-next aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#diferenciais" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- 4. Diferenciais -->
+    <section class="perks" id="diferenciais" aria-label="Diferenciais">
+      <div class="container perks__grid">
+        <div class="perk" data-reveal>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26C6 14 13 6 26 6c0 13-8 20-20 20Z"/><path d="M6 26 18 14"/></svg>
+          <div><h3>Tecidos premium</h3><p>Materiais selecionados a dedo</p></div>
+        </div>
+        <div class="perk" data-reveal style="--delay:.1s">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12 10 5h12l5 7-11 15Z"/><path d="M5 12h22M12 12l4 15 4-15M10 5l2 7 4-7 4 7 2-7"/></svg>
+          <div><h3>Design atemporal</h3><p>Feito para durar além das tendências</p></div>
+        </div>
+        <div class="perk" data-reveal style="--delay:.2s">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 27 9.5v13L16 28 5 22.5v-13Z"/><path d="M5 9.5 16 15l11-5.5M16 15v13M10.5 6.8l11 5.5"/></svg>
+          <div><h3>Envio para todo o Brasil</h3><p>Entrega segura até a sua porta</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Categorias -->
+    <section class="section" id="categorias">
+      <div class="container">
+        <header class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Compre por categoria</p>
+          <h2 class="section__title">Essenciais elevados</h2>
+        </header>
+        <div class="categories" data-categories></div>
+      </div>
+    </section>
+
+    <!-- 6. Lançamentos / Coleção -->
+    <section class="section section--alt" id="colecao">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">Lançamentos</p>
+            <h2 class="section__title">A nova coleção</h2>
+          </div>
+          <div class="filters" role="toolbar" aria-label="Filtrar por categoria" data-filters></div>
+        </header>
+        <div class="product-grid" data-catalog aria-live="polite"></div>
+        <div class="section__foot">
+          <button class="btn btn--ghost" type="button" data-catalog-more hidden>Ver todas as peças</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de palavras -->
+    <div class="words" aria-hidden="true">
+      <div class="marquee marquee--words" data-marquee>
+        <ul class="marquee__group">
+          <li>Alfaiataria</li><li class="is-filled">Elegância</li><li>Essência</li><li class="is-filled">Atemporal</li>
+          <li>Alfaiataria</li><li class="is-filled">Elegância</li><li>Essência</li><li class="is-filled">Atemporal</li>
+        </ul>
+        <ul class="marquee__group">
+          <li>Alfaiataria</li><li class="is-filled">Elegância</li><li>Essência</li><li class="is-filled">Atemporal</li>
+          <li>Alfaiataria</li><li class="is-filled">Elegância</li><li>Essência</li><li class="is-filled">Atemporal</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7. Banner coleção em destaque -->
+    <section class="feature" aria-labelledby="feature-title">
+      <div class="feature__text" data-reveal>
+        <p class="eyebrow">Coleção Verão 2027</p>
+        <h2 class="feature__title" id="feature-title">Leve. Refinado.<br>Atemporal.</h2>
+        <p>Linho, viscose e algodão respirável. Caimentos soltos na medida certa, pensados para dias quentes e noites elegantes.</p>
+        <a class="btn btn--gold" href="#colecao" data-filter-link="camisas">Explorar coleção <span class="btn__arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="feature__media" aria-hidden="true">
+        <svg class="feature__art" viewBox="0 0 520 420">
+          <ellipse cx="260" cy="408" rx="230" ry="10" fill="url(#floor)" stroke="none"/>
+          <path d="M40 60 H480 M50 60 V400 M470 60 V400 M30 400 H90 M430 400 H500"/>
+          <use href="#hang" x="120" y="78" style="--tone:#e9dfca"/>
+          <use href="#hang" x="185" y="78" style="--tone:#cbb58c"/>
+          <use href="#hang" x="250" y="78" style="--tone:#8f7650"/>
+          <use href="#hang" x="315" y="78" style="--tone:#3a342c"/>
+          <use href="#hang" x="380" y="78" style="--tone:#121212"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 8. Mais vendidos -->
+    <section class="section" id="mais-vendidos">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">Mais vendidos</p>
+            <h2 class="section__title">Os favoritos da casa</h2>
+          </div>
+          <div class="carousel-nav">
+            <button class="arrow-btn" type="button" data-carousel-prev aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+            <button class="arrow-btn" type="button" data-carousel-next aria-label="Próximos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </header>
+        <div class="carousel" data-bestsellers></div>
+      </div>
+    </section>
+
+    <!-- 9. Acessórios em destaque -->
+    <section class="section section--alt" id="acessorios">
+      <div class="container">
+        <header class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Acessórios em destaque</p>
+          <h2 class="section__title">O acabamento do visual</h2>
+          <p class="section__lead">Relógios, pulseiras e cintos para completar cada composição.</p>
+        </header>
+        <div class="acc-tabs" data-acc-tabs></div>
+        <div class="product-grid product-grid--acc" data-acc-grid aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="sobre">
+      <img class="about__mark" src="assets/emblem.png" alt="" aria-hidden="true" width="130" height="102">
+      <div class="container about__grid">
+        <div data-reveal>
+          <p class="eyebrow">Sobre a Essenza</p>
+          <h2 class="about__quote">“Vestir-se bem é a forma mais silenciosa de dizer quem você é.”</h2>
+        </div>
+        <div class="about__text" data-reveal style="--delay:.15s">
+          <p>A Essenza nasceu para o homem que valoriza o essencial: peças bem cortadas, tecidos que se sentem no toque e um estilo que não precisa gritar para ser notado.</p>
+          <p>Da camisa social à polo de fabricação própria, cada peça é escolhida para atravessar estações — e combinar entre si.</p>
+          <ul class="about__stats">
+            <li><strong>Polos</strong><span>de fabricação própria</span></li>
+            <li><strong>6x</strong><span>sem juros</span></li>
+            <li><strong>100%</strong><span>atendimento humano</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Estilo / guia -->
+    <section class="section" id="estilo">
+      <div class="container">
+        <header class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Guia Essenza</p>
+          <h2 class="section__title">Estilo. Cultura. Atemporal.</h2>
+        </header>
+        <div class="guides">
+          <details class="guide" data-reveal>
+            <summary>
+              <span class="guide__art" data-art="camisa-social" data-art-color="#E9E3D6"></span>
+              <span class="guide__body">
+                <span class="eyebrow">Guia de estilo</span>
+                <span class="guide__title">5 formas de elevar o visual do dia a dia</span>
+                <span class="link-more">Ler dicas</span>
+              </span>
+            </summary>
+            <ol class="guide__content">
+              <li>Troque a camiseta por uma polo de malha premium.</li>
+              <li>Mangas dobradas duas vezes deixam a camisa social mais leve.</li>
+              <li>Cinto e sapato no mesmo tom: o truque mais simples da elegância.</li>
+              <li>Prefira tons neutros — preto, areia, off-white e grafite combinam entre si.</li>
+              <li>Um bom relógio vale mais que muitos acessórios.</li>
+            </ol>
+          </details>
+          <details class="guide" data-reveal style="--delay:.1s">
+            <summary>
+              <span class="guide__art" data-art="calca" data-art-color="#2F2D2A"></span>
+              <span class="guide__body">
+                <span class="eyebrow">Alfaiataria</span>
+                <span class="guide__title">O caimento perfeito da calça social</span>
+                <span class="link-more">Ler dicas</span>
+              </span>
+            </summary>
+            <ol class="guide__content">
+              <li>A barra deve tocar levemente o sapato, com no máximo uma “quebra”.</li>
+              <li>O cós fica na cintura, sem precisar de cinto para segurar.</li>
+              <li>Os bolsos não devem abrir quando você está em pé.</li>
+              <li>Na dúvida entre dois tamanhos, fale com a gente pelo WhatsApp.</li>
+            </ol>
+          </details>
+          <details class="guide" data-reveal style="--delay:.2s">
+            <summary>
+              <span class="guide__art" data-art="polo" data-art-color="#B49C78"></span>
+              <span class="guide__body">
+                <span class="eyebrow">Cuidados</span>
+                <span class="guide__title">Como conservar suas peças por mais tempo</span>
+                <span class="link-more">Ler dicas</span>
+              </span>
+            </summary>
+            <ol class="guide__content">
+              <li>Lave do avesso, em água fria e ciclo delicado.</li>
+              <li>Seque à sombra — o sol desbota as cores.</li>
+              <li>Camisas no cabide; malhas e tricôs dobrados.</li>
+              <li>Couro: hidrate a cada três meses e guarde longe da umidade.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Lista VIP -->
+    <section class="vip" id="vip" aria-labelledby="vip-title">
+      <div class="container vip__inner">
+        <div class="vip__intro">
+          <svg class="vip__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10h30v20H5z"/><path d="m5 10 15 12 15-12"/></svg>
+          <div>
+            <h2 class="vip__title" id="vip-title">Entre para a lista VIP</h2>
+            <p>Acesso antecipado a lançamentos, condições exclusivas e novidades direto no seu WhatsApp.</p>
+          </div>
+        </div>
+        <form class="vip__form" data-vip-form novalidate>
+          <label class="sr-only" for="vip-name">Seu nome</label>
+          <input id="vip-name" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required>
+          <label class="sr-only" for="vip-phone">Seu WhatsApp</label>
+          <input id="vip-phone" name="whatsapp" type="tel" inputmode="numeric" placeholder="(00) 00000-0000" autocomplete="tel-national" required>
+          <button class="btn btn--dark" type="submit">Quero entrar</button>
+          <p class="vip__msg" data-vip-msg role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Rodapé -->
+  <footer class="footer" id="contato">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo.png" alt="Essenza" class="footer__logo" width="400" height="187" loading="lazy">
+        <p>Moda masculina premium. Peças atemporais para o homem que valoriza o essencial.</p>
+        <div class="footer__social">
+          <a class="icon-btn" data-ig href="#" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" class="fill"/></svg>
+          </a>
+          <a class="icon-btn" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.25 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="footer__col" aria-label="Navegação">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#colecao">Coleção</a></li>
+          <li><a href="#mais-vendidos">Mais vendidos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Categorias">
+        <h3>Categorias</h3>
+        <ul data-footer-cats></ul>
+      </nav>
+      <div class="footer__col">
+        <h3>Atendimento</h3>
+        <ul>
+          <li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp <span data-wa-label></span></a></li>
+          <li><a data-ig href="#" target="_blank" rel="noopener"><span data-ig-label>@essenza</span></a></li>
+          <li><span data-hours></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> Essenza. Todos os direitos reservados.</p>
+      <p>Parcele em até 6x sem juros · Envio para todo o Brasil</p>
+    </div>
+  </footer>
+
+  <!-- 13. WhatsApp flutuante -->
+  <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.25 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+    <span class="wa-float__label">Fale conosco</span>
+  </a>
+
+  <!-- Modal de produto -->
+  <div class="modal" id="product-modal" hidden data-modal>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button class="modal__close" type="button" data-close aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <div class="modal__content" data-modal-content></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
