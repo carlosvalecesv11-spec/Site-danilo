@@ -82,6 +82,13 @@ Pedido do cliente: painel **todo branco**, tipo Nuvemshop (mais organizado), que
 - Logins de demonstração: `loja` / `essenza123` (loja) e `admin` / `admin2026` (desenvolvedor: suspender site, parcelas do contrato).
 - **Modo demonstração**: funciona só no mesmo navegador e a senha não é segurança real. Próximo passo: backend (ex.: Supabase) trocando `read()`/`write()` de `js/store.js`.
 
+## Link da bio do Instagram (`links.html`, `css/links.css`, `js/links.js`)
+Página tipo "Linktree" que abre ao tocar no link do perfil do Instagram. Mesmo visual do site (areia dourada).
+- Faixa que passa no topo, perfil (emblema + ESSENZA + bio), atalhos Instagram/WhatsApp/site.
+- Destaque da coleção, botões (Loja online, Comprar pelo WhatsApp, Mais vendidos, Acessórios, Lista VIP).
+- Cupom ativo do painel (sem compra mínima) com "toque para copiar", categorias e lançamentos em carrossel.
+- Usa os dados do painel (`js/store.js`): WhatsApp, Instagram, horário, cupons, produtos.
+
 ## Técnico
 - HTML, CSS e JavaScript puro, sem build (abre direto no navegador e funciona no GitHub Pages ou na Vercel).
 - Totalmente responsivo, pensado primeiro pro celular.
