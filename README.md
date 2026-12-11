@@ -19,3 +19,13 @@ Site estático (HTML, CSS e JavaScript puro, sem build). Abra o `index.html` no 
 ## Pedido pelo WhatsApp
 
 O botão "Pedir no WhatsApp" do detalhe da peça abre `https://wa.me/NUMERO` com nome, cor, tamanho e preço. Cada peça também tem link direto: `site.com/#peca-<id>`.
+
+## Painel da loja (`painel/`)
+
+Abra `painel/index.html` (no site publicado: `/painel/`). Funciona como aplicativo: no celular, "Adicionar à tela de início".
+
+- **Acesso da loja:** usuário `loja`, senha `essenza123` (trocar em Configurações).
+- **Acesso do desenvolvedor:** usuário `admin`, senha `admin2026`. Vê a área Administração (site no ar/suspenso e parcelas do contrato).
+- Telas: Início, Pedidos, Produtos (fotos, preço, cores, tamanhos, oculto/esgotado), Categorias, Cupons, Clientes (lista VIP), Barra de anúncios, Assistente virtual, Configurações e cópia de segurança.
+
+**Modo demonstração:** os dados ficam no navegador (`localStorage`, em `js/store.js`). O que se muda no painel só aparece no site **no mesmo navegador**, e a senha não é proteção de verdade. Para a loja real, ligar `read()`/`write()` de `js/store.js` a um banco (ex.: Supabase) com login no servidor.

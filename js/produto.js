@@ -6,6 +6,7 @@
  */
 (function () {
   "use strict";
+  if (window.ESSENZA_SUSPENDED) return; // site suspenso pelo painel
 
   const CONFIG = window.CONFIG || {};
   const PRODUCTS = window.PRODUCTS || [];
@@ -57,7 +58,7 @@
   /* ---------- Estado ---------- */
   const id = new URLSearchParams(location.search).get("id");
   const product = PRODUCTS.find((p) => p.id === id);
-  const state = { color: null, size: null, qty: 1, view: 0 };
+  const state = { color: null, size: null, qty: 1, view: 0, coupon: null };
 
   if (!product) {
     $("[data-pdp]").innerHTML = `
@@ -187,6 +188,16 @@
         </div>
         <p class="option__hint" data-size-hint role="alert"></p>
       </fieldset>
+
+      ${window.EssenzaStore ? `<div class="pdp-coupon">
+        <button type="button" class="pdp-coupon__toggle" data-coupon-toggle aria-expanded="false" aria-controls="pdp-coupon-form">Tem cupom de desconto?</button>
+        <form class="pdp-coupon__form" id="pdp-coupon-form" data-coupon-form hidden>
+          <label class="sr-only" for="pdp-coupon-code">Código do cupom</label>
+          <input id="pdp-coupon-code" name="cupom" autocomplete="off" autocapitalize="characters" placeholder="Digite o cupom" maxlength="30">
+          <button type="submit">Aplicar</button>
+        </form>
+        <p class="pdp-coupon__msg" data-coupon-msg role="status"></p>
+      </div>` : ""}
 
       <div class="pdp-buy">
         <div class="qty" aria-label="Quantidade">
@@ -333,20 +344,62 @@
 
   /* ---------- Pedido ---------- */
   function orderMessage() {
+    const c = couponResult();
     return [
-      `Olá! Vim pelo site da Essenza e quero pedir esta peça:`,
+      product.soldOut
+        ? `Olá! Vi no site da Essenza que esta peça está esgotada. Pode me avisar quando chegar?`
+        : `Olá! Vim pelo site da Essenza e quero pedir esta peça:`,
       ``,
       `*${product.name}*`,
       `Cor: ${state.color.name}`,
       `Tamanho: ${state.size}`,
       `Quantidade: ${state.qty}`,
       `Valor: ${fmt(product.price * state.qty)}`,
+      ...(c ? (c.discount
+        ? [`Cupom: ${c.coupon.code} (${c.label})`, `Desconto: -${fmt(c.discount)}`, `*Total: ${fmt(c.total)}*`]
+        : [`Cupom: ${c.coupon.code} (${c.label})`]) : []),
       ``,
       location.href.split("#")[0]
     ].join("\n");
   }
 
+  /* ---------- Cupom de desconto ---------- */
+  function couponResult() {
+    if (!state.coupon || !window.EssenzaStore) return null;
+    const r = window.EssenzaStore.checkCoupon(state.coupon, product.price * state.qty, product);
+    return r.ok ? r : null;
+  }
+  function showCoupon(r) {
+    const msg = $("[data-coupon-msg]");
+    if (!msg) return;
+    msg.classList.toggle("is-error", !r.ok);
+    if (!r.ok) { msg.textContent = r.message; return; }
+    msg.innerHTML = r.discount
+      ? `Cupom <strong>${esc(r.coupon.code)}</strong> aplicado: −${fmt(r.discount)}. Total: <strong>${fmt(r.total)}</strong>`
+      : `Cupom <strong>${esc(r.coupon.code)}</strong> aplicado: <strong>${esc(r.label)}</strong>`;
+  }
+  function applyCoupon(code) {
+    if (!code) { state.coupon = null; $("[data-coupon-msg]").textContent = ""; updateOrder(); return; }
+    const r = window.EssenzaStore.checkCoupon(code, product.price * state.qty, product);
+    state.coupon = r.ok ? r.coupon.code : null;
+    showCoupon(r);
+    updateOrder();
+  }
+  function refreshCoupon() {
+    if (!state.coupon || !window.EssenzaStore) return;
+    showCoupon(window.EssenzaStore.checkCoupon(state.coupon, product.price * state.qty, product));
+  }
+  function logOrder() {
+    if (!window.EssenzaStore) return;
+    const c = couponResult();
+    window.EssenzaStore.logOrder({
+      productId: product.id, name: product.name, color: state.color.name, size: state.size, qty: state.qty, unit: product.price,
+      coupon: c ? c.coupon.code : "", discount: c ? c.discount : 0, total: c ? c.total : product.price * state.qty
+    });
+  }
+
   function updateOrder() {
+    refreshCoupon();
     $$("[data-order]").forEach((btn) => {
       btn.href = state.size ? waLink(orderMessage()) : "#";
       btn.classList.toggle("is-disabled", !state.size);
@@ -402,8 +455,15 @@
   function bind() {
     const info = $("[data-info]");
 
+    info.addEventListener("submit", (e) => {
+      if (!e.target.closest("[data-coupon-form]")) return;
+      e.preventDefault();
+      applyCoupon(e.target.cupom.value.trim().toUpperCase());
+    });
+
     info.addEventListener("change", (e) => {
       const input = e.target;
+      if (input.name === "cupom") return;
       if (input.name === "cor") {
         state.color = product.colors[Number(input.value)];
         $("[data-color-label]").textContent = state.color.name;
@@ -422,6 +482,15 @@
     document.addEventListener("click", (e) => {
       const order = e.target.closest("[data-order]");
       if (order && !state.size) { e.preventDefault(); askSize(); return; }
+      if (order) logOrder();
+
+      const ct = e.target.closest("[data-coupon-toggle]");
+      if (ct) {
+        const form = $("[data-coupon-form]");
+        form.hidden = !form.hidden;
+        ct.setAttribute("aria-expanded", !form.hidden);
+        if (!form.hidden) form.cupom.focus();
+      }
 
       const q = e.target.closest("[data-qty]");
       if (q) {

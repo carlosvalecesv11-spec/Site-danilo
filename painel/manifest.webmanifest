@@ -1,0 +1,16 @@
+{
+  "name": "Essenza · Painel da loja",
+  "short_name": "Essenza",
+  "description": "Painel para gerenciar produtos, cupons, pedidos e clientes da Essenza.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -3,6 +3,7 @@
  */
 (function () {
   "use strict";
+  if (window.ESSENZA_SUSPENDED) return; // site suspenso pelo painel
 
   const CONFIG = window.CONFIG || {};
   const PRODUCTS = window.PRODUCTS || [];
@@ -364,6 +365,7 @@
       if (name.length < 2) return fail("Informe seu nome.", form.nome);
       if (digits.length < 10) return fail("Informe um WhatsApp válido com DDD.", phone);
 
+      if (window.EssenzaStore) window.EssenzaStore.addLead({ name, phone: phone.value });
       const text = `Olá! Quero entrar para a lista VIP da Essenza.\nNome: ${name}\nWhatsApp: ${phone.value}`;
       window.open(waLink(text), "_blank", "noopener");
       msg.textContent = `Obrigado, ${name.split(" ")[0]}! Finalize o envio da mensagem no WhatsApp.`;

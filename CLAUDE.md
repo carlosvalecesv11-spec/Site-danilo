@@ -73,6 +73,15 @@ Pedido do cliente: assistente dentro do site que **tire dúvidas**. Versão sem 
 - Conversa guardada na aba (sessionStorage). Textos de envio/trocas/pagamento são **provisórios**: confirmar com o cliente.
 - Futuro: dá para trocar o "cérebro" por IA (precisa Vercel + chave de API), mantendo o visual.
 
+## Painel da loja (`painel/`)
+Pedido do cliente: painel **todo branco**, tipo Nuvemshop (mais organizado), que funcione **como aplicativo** e tenha **cupons**.
+- `painel/index.html`, `painel/painel.css`, `painel/painel.js` (telas por hash: `#/inicio`, `#/pedidos`, `#/produtos`, `#/produtos/ID`, `#/categorias`, `#/cupons`, `#/cupons/CODIGO`, `#/clientes`, `#/loja`, `#/assistente`, `#/configuracoes`, `#/admin`).
+- PWA: `painel/manifest.webmanifest`, `painel/sw.js`, ícones em `painel/icones/`.
+- Dados: `js/store.js` (`window.EssenzaStore`). Parte de `products.js`/`config.js` e guarda as mudanças em `localStorage` (`essenza-dados-v1`); o site aplica ao carregar (produtos, configurações, anúncios, respostas do assistente, site suspenso).
+- Cupons: porcentagem, valor fixo ou frete grátis; mínimo, validade, limite de usos e categorias. O cliente digita na página da peça; desconto vai na mensagem do WhatsApp. Pedidos e cadastros VIP do site entram no painel.
+- Logins de demonstração: `loja` / `essenza123` (loja) e `admin` / `admin2026` (desenvolvedor: suspender site, parcelas do contrato).
+- **Modo demonstração**: funciona só no mesmo navegador e a senha não é segurança real. Próximo passo: backend (ex.: Supabase) trocando `read()`/`write()` de `js/store.js`.
+
 ## Técnico
 - HTML, CSS e JavaScript puro, sem build (abre direto no navegador e funciona no GitHub Pages ou na Vercel).
 - Totalmente responsivo, pensado primeiro pro celular.

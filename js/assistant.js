@@ -11,7 +11,8 @@
   "use strict";
 
   const DATA = window.ASSISTANT;
-  if (!DATA) return;
+  if (!DATA || window.ESSENZA_SUSPENDED) return;
+  if (window.EssenzaStore) window.EssenzaStore.applyToAssistant(DATA); // textos editados no painel
   const CONFIG = window.CONFIG || {};
   const PRODUCTS = window.PRODUCTS || [];
   const CATEGORIES = window.CATEGORIES || [];
