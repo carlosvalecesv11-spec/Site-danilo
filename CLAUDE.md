@@ -9,11 +9,11 @@ Objetivo agora: um site bonito para apresentar ao cliente. O painel administrati
 - `assets/logo.jpg` — logo recortado (emblema "E" + "ESSENZA", fundo preto).
 - `assets/emblem.jpg` — só o emblema "E" (para header, favicon e marca d'água).
 - Os logos têm fundo preto: em fundo escuro usar `mix-blend-mode: screen` para o preto sumir.
-- Versões com fundo transparente: `assets/logo.png` / `assets/emblem.png` (dourado claro, para fundo escuro) e `assets/logo-escuro.png` / `assets/emblem-escuro.png` (bronze, para o fundo creme).
+- Versões com fundo transparente: `assets/logo.png` / `assets/emblem.png` (dourado claro, para fundo escuro) e `assets/logo-escuro.png` / `assets/emblem-escuro.png` (bronze, para fundo claro).
 
 ## Identidade visual
-- **Tema claro (pedido do cliente: "mais claro, tipo um creme").** Fundo creme (#F7F1E6) com seções alternando creme e areia (#F0E7D7 / #E9DDC8). Texto marrom-escuro (#2B241C). Só a barra de anúncios fica escura (espresso #2B241C).
-- Destaque: dourado/bege do logo (aprox. #C8A96A, #D9C29A, #B8935A); sobre o creme, textos e ícones em dourado escuro (#8A6836). Botões dourados com texto escuro.
+- **Tema claro em branco (pedido do cliente: primeiro "mais claro, tipo um creme", depois "troca pra branco").** Fundo branco (#FFFFFF) com seções alternando branco e off-white (#F8F7F4 / #F2F0EC). Texto quase preto quente (#231F1A). Só a barra de anúncios fica escura (espresso #2B241C).
+- Destaque: dourado/bege do logo (aprox. #C8A96A, #D9C29A, #B8935A); sobre o branco, textos e ícones em dourado escuro (#8A6836). Botões dourados com texto escuro.
 - As cores ficam nas variáveis do topo de `css/style.css` (`--bg`, `--bg-2`, `--surface`, `--accent`…): para ajustar o tom, mexer só lá.
 - Títulos: serifada elegante (ex.: Cormorant Garamond ou Playfair Display), caixa alta com letter-spacing nos rótulos.
 - Texto: sans-serif limpa (ex.: Jost, Montserrat ou Inter).

@@ -29,7 +29,7 @@
   display: grid; place-items: center;
   overflow: hidden;
   background: radial-gradient(circle at 50% 42%, var(--surface) 0%, var(--surface-2) 70%);
-  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--tint, #ccc) 14%, #f6efe3) 0%, var(--surface-2) 72%);
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--tint, #ccc) 14%, #fbfaf8) 0%, var(--surface-2) 72%);
   border: 1px solid var(--line-soft);
 }
 .pdp-main {
@@ -92,7 +92,7 @@
   position: absolute; z-index: 2;
   display: grid; place-items: center;
   width: 42px; height: 42px; border-radius: 50%;
-  background: rgba(247, 241, 230, 0.88);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid var(--line);
   color: var(--accent);
   transition: background-color 0.3s, color 0.3s;
@@ -213,12 +213,12 @@
   overflow: hidden;
   border: 1px solid var(--line-soft);
   background:
-    radial-gradient(circle at 70% 40%, color-mix(in srgb, var(--tint, #ccc) 22%, #f3ead9) 0%, var(--surface-2) 72%);
+    radial-gradient(circle at 70% 40%, color-mix(in srgb, var(--tint, #ccc) 22%, #f7f5f1) 0%, var(--surface-2) 72%);
 }
 .pdp-feature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pdp-feature__art { position: absolute; right: -18%; top: -10%; width: 85%; opacity: 0.9; transform: rotate(-12deg); }
 .pdp-feature__art .art { width: 100%; height: auto; }
-.pdp-feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(247, 241, 230, 0.95) 0%, rgba(247, 241, 230, 0.4) 60%, transparent); }
+.pdp-feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 60%, transparent); }
 .pdp-feature__text { position: absolute; z-index: 1; left: 1.6rem; bottom: 1.6rem; }
 .pdp-feature__text p { margin-top: 0.6rem; font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.1; }
 .pdp-feature__text em { color: var(--accent); }
@@ -231,7 +231,7 @@
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
   display: flex; align-items: center; gap: 1rem;
   padding: 0.75rem var(--pad) calc(0.75rem + env(safe-area-inset-bottom));
-  background: rgba(247, 241, 230, 0.96);
+  background: rgba(255, 255, 255, 0.96);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
   transform: translateY(110%);
