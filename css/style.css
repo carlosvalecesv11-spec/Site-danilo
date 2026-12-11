@@ -1002,7 +1002,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
    ========================================================================== */
 .wa-float {
   position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40;
-  display: flex; align-items: center; gap: 0.6rem;
+  display: flex; align-items: center; justify-content: center; gap: 0;
   height: 58px; min-width: 58px; padding: 0 17px;
   border-radius: 999px;
   background: var(--gold-grad);
@@ -1019,11 +1019,11 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .wa-float__label {
   max-width: 0; overflow: hidden; white-space: nowrap;
   font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
-  transition: max-width 0.5s var(--ease);
+  transition: max-width 0.5s var(--ease), margin 0.5s var(--ease);
 }
 .wa-float:hover { transform: translateY(-3px); }
 @media (hover: hover) and (min-width: 760px) {
-  .wa-float:hover .wa-float__label { max-width: 140px; }
+  .wa-float:hover .wa-float__label { max-width: 140px; margin-left: 0.6rem; }
 }
 @keyframes pulse {
   0% { transform: scale(1); opacity: 0.9; }

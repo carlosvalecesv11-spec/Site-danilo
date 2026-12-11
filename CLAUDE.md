@@ -63,6 +63,16 @@ Referência: `referencias/pagina-produto-referencia.jpg` (estrutura), adaptada a
 - No celular, barra fixa com preço e botão de pedido quando o botão principal sai da tela.
 - Número do WhatsApp e @ do Instagram ainda não existem: deixar num `CONFIG` fácil de trocar (`whatsapp: "5500000000000"`).
 
+## Assistente virtual (`js/assistant-data.js`, `js/assistant.js`, `css/assistant.css`)
+Pedido do cliente: assistente dentro do site que **tire dúvidas**. Versão sem IA (opção 1), funciona no GitHub Pages sem custo.
+- Botão escuro flutuante no canto (o do WhatsApp fica logo acima); chamada "Ficou com alguma dúvida?" depois de 6s.
+- Entende pergunta escrita por palavras-chave (sem acento/maiúscula) e responde com os textos de `js/assistant-data.js`: envio, trocas, pagamento, como comprar, tecido e cuidados, dica de look, loja, horário, presente, descontos (lista VIP), Instagram etc.
+- Busca peças no catálogo ("polo preta", "camisa social até 300", "relógio mais barato") e mostra cartões com link.
+- "Descobrir meu tamanho": altura + peso → sugestão; na página de produto marca o tamanho na peça.
+- Na página de produto já sabe qual peça a pessoa está vendo. "Falar com atendente" abre o WhatsApp com a dúvida e o link da peça.
+- Conversa guardada na aba (sessionStorage). Textos de envio/trocas/pagamento são **provisórios**: confirmar com o cliente.
+- Futuro: dá para trocar o "cérebro" por IA (precisa Vercel + chave de API), mantendo o visual.
+
 ## Técnico
 - HTML, CSS e JavaScript puro, sem build (abre direto no navegador e funciona no GitHub Pages ou na Vercel).
 - Totalmente responsivo, pensado primeiro pro celular.
