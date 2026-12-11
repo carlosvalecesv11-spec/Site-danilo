@@ -4,15 +4,17 @@ Site de apresentação para a **Essenza**, marca de roupa masculina premium.
 Objetivo agora: um site bonito para apresentar ao cliente. O painel administrativo é outro projeto, feito depois.
 
 ## Arquivos de referência
-- `referencias/layout-referencia.jpg` — **referência de layout**. Seguir a estrutura e o clima (fundo preto, dourado/bege, fotos escuras, tipografia serifada elegante).
+- `referencias/layout-referencia.jpg` — **referência de layout**. Seguir a estrutura e o clima (dourado/bege, tipografia serifada elegante); as cores agora são claras, ver "Identidade visual".
 - `referencias/logo-original.jpg` — logo original enviado pelo cliente.
 - `assets/logo.jpg` — logo recortado (emblema "E" + "ESSENZA", fundo preto).
 - `assets/emblem.jpg` — só o emblema "E" (para header, favicon e marca d'água).
 - Os logos têm fundo preto: em fundo escuro usar `mix-blend-mode: screen` para o preto sumir.
+- Versões com fundo transparente: `assets/logo.png` / `assets/emblem.png` (dourado claro, para fundo escuro) e `assets/logo-escuro.png` / `assets/emblem-escuro.png` (bronze, para o fundo creme).
 
 ## Identidade visual
-- Fundo: preto profundo (#0b0b0b / #111) com seções alternando tons de preto e grafite.
-- Destaque: dourado/bege do logo (aprox. #C8A96A, #D9C29A, #B8935A). Botões dourados com texto escuro.
+- **Tema claro (pedido do cliente: "mais claro, tipo um creme").** Fundo creme (#F7F1E6) com seções alternando creme e areia (#F0E7D7 / #E9DDC8). Texto marrom-escuro (#2B241C). Só a barra de anúncios fica escura (espresso #2B241C).
+- Destaque: dourado/bege do logo (aprox. #C8A96A, #D9C29A, #B8935A); sobre o creme, textos e ícones em dourado escuro (#8A6836). Botões dourados com texto escuro.
+- As cores ficam nas variáveis do topo de `css/style.css` (`--bg`, `--bg-2`, `--surface`, `--accent`…): para ajustar o tom, mexer só lá.
 - Títulos: serifada elegante (ex.: Cormorant Garamond ou Playfair Display), caixa alta com letter-spacing nos rótulos.
 - Texto: sans-serif limpa (ex.: Jost, Montserrat ou Inter).
 - Clima: luxo, atemporal, minimalista. Muito respiro, linhas finas douradas, animações suaves.
