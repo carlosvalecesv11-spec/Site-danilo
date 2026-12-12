@@ -17,7 +17,6 @@
   const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
   const today = () => new Date().toISOString().slice(0, 10);
-  const daysAgo = (n, h = 12) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(h, 0, 0, 0); return d.toISOString(); };
 
   /* ---------- Dados iniciais (vêm dos arquivos do site) ---------- */
   function defaults() {
@@ -30,25 +29,13 @@
       products,
       coupons: [
         { code: "BEMVINDO10", type: "percent", value: 10, min: 0, start: "", end: "", limit: 0, used: 0, active: true, categories: [], note: "Primeira compra" },
-        { code: "VIP50", type: "fixed", value: 50, min: 400, start: "", end: "", limit: 100, used: 3, active: true, categories: [], note: "Lista VIP" }
+        { code: "VIP50", type: "fixed", value: 50, min: 400, start: "", end: "", limit: 100, used: 0, active: true, categories: [], note: "Lista VIP" }
       ],
       announcements: ["Nova coleção disponível", "Envio para todo o Brasil", "Parcele em até 6x sem juros", "Atendimento pelo WhatsApp"],
       faqOverrides: {},
-      // Exemplos para a apresentação (podem ser apagados no painel)
-      leads: [
-        { id: "l1", name: "Rafael Souza", phone: "(11) 98765-4321", date: daysAgo(0, 10), source: "Lista VIP", demo: true },
-        { id: "l2", name: "Bruno Almeida", phone: "(21) 99876-5432", date: daysAgo(1, 15), source: "Lista VIP", demo: true },
-        { id: "l3", name: "Thiago Lima", phone: "(31) 98123-4567", date: daysAgo(3, 19), source: "Lista VIP", demo: true },
-        { id: "l4", name: "Gustavo Rocha", phone: "(41) 99234-5678", date: daysAgo(6, 11), source: "Lista VIP", demo: true }
-      ],
-      orders: [
-        { id: "o6", date: daysAgo(0, 9), productId: "polo-essenza", name: "Polo Essenza Piquet", color: "Preto", size: "M", qty: 2, unit: 199.9, coupon: "BEMVINDO10", discount: 39.98, total: 359.82, status: "novo", demo: true },
-        { id: "o5", date: daysAgo(1, 14), productId: "calca-alfaiataria-slim", name: "Calça de Alfaiataria Slim", color: "Grafite", size: "42", qty: 1, unit: 389.9, coupon: "", discount: 0, total: 389.9, status: "conversa", demo: true },
-        { id: "o4", date: daysAgo(2, 18), productId: "relogio-classico", name: "Relógio Clássico Dourado", color: "Couro preto", size: "Único", qty: 1, unit: 689.9, coupon: "VIP50", discount: 50, total: 639.9, status: "pago", demo: true },
-        { id: "o3", date: daysAgo(4, 13), productId: "camisa-social-slim", name: "Camisa Social Slim Fit", color: "Branco", size: "G", qty: 1, unit: 289.9, coupon: "", discount: 0, total: 289.9, status: "enviado", demo: true },
-        { id: "o2", date: daysAgo(5, 16), productId: "cinto-couro", name: "Cinto Couro Fivela Dourada", color: "Marrom", size: "100", qty: 1, unit: 189.9, coupon: "", discount: 0, total: 189.9, status: "enviado", demo: true },
-        { id: "o1", date: daysAgo(8, 20), productId: "camisa-linho", name: "Camisa de Linho", color: "Areia", size: "M", qty: 1, unit: 269.9, coupon: "", discount: 0, total: 269.9, status: "cancelado", demo: true }
-      ],
+      // Começa zerado: entram aqui os cadastros da lista VIP e os pedidos feitos no site
+      leads: [],
+      orders: [],
       // Controle do desenvolvedor (só aparece no acesso de administrador)
       site: { active: true, title: "Site em manutenção", message: "Estamos fazendo melhorias. Voltamos em breve." },
       billing: {
@@ -76,6 +63,14 @@
     const base = defaults();
     const saved = read();
     cache = saved ? { ...base, ...saved, config: { ...base.config, ...(saved.config || {}) }, users: { ...base.users, ...(saved.users || {}) } } : base;
+    // Remove os exemplos antigos (pedidos e clientes de demonstração) de quem já abriu o painel antes
+    const isDemo = (x) => x && x.demo;
+    if ((cache.orders || []).some(isDemo) || (cache.leads || []).some(isDemo)) {
+      cache.orders = cache.orders.filter((x) => !isDemo(x));
+      cache.leads = cache.leads.filter((x) => !isDemo(x));
+      cache.coupons.forEach((c) => { c.used = cache.orders.filter((o) => o.coupon === c.code).length; });
+      write(cache);
+    }
     return cache;
   }
   function save(data) {

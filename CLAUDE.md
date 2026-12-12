@@ -79,6 +79,7 @@ Pedido do cliente: painel **todo branco**, tipo Nuvemshop (mais organizado), que
 - PWA: `painel/manifest.webmanifest`, `painel/sw.js`, ícones em `painel/icones/`.
 - Dados: `js/store.js` (`window.EssenzaStore`). Parte de `products.js`/`config.js` e guarda as mudanças em `localStorage` (`essenza-dados-v1`); o site aplica ao carregar (produtos, configurações, anúncios, respostas do assistente, site suspenso).
 - Cupons: porcentagem, valor fixo ou frete grátis; mínimo, validade, limite de usos e categorias. O cliente digita na página da peça; desconto vai na mensagem do WhatsApp. Pedidos e cadastros VIP do site entram no painel.
+- **Começa zerado**: sem pedidos, clientes ou usos de cupom de exemplo (exemplos antigos salvos no navegador são apagados sozinhos). Em Administração há "Zerar pedidos e clientes" para limpar os testes antes de entregar.
 - Logins de demonstração: `loja` / `essenza123` (loja) e `admin` / `admin2026` (desenvolvedor: suspender site, parcelas do contrato).
 - **Modo demonstração**: funciona só no mesmo navegador e a senha não é segurança real. Próximo passo: backend (ex.: Supabase) trocando `read()`/`write()` de `js/store.js`.
 

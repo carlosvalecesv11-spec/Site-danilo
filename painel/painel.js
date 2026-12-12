@@ -354,6 +354,7 @@
             <text x="${x + 28}" y="176" text-anchor="middle" font-size="16" fill="#6e6a64">${i === 6 ? "hoje" : esc(d.label)}</text>
           </g>`;
         }).join("")}
+        ${days.every((d) => !d.count) ? `<text x="350" y="80" text-anchor="middle" font-size="17" fill="#6e6a64">Nenhum pedido nos últimos 7 dias</text>` : ""}
       </svg>`;
 
     // Pendências
@@ -1287,7 +1288,6 @@
 
   function pageSettings() {
     const cfg = data.config;
-    const demoCount = data.orders.filter((o) => o.demo).length + data.leads.filter((l) => l.demo).length;
     return {
       title: "Configurações", narrow: true,
       html: `
@@ -1348,7 +1348,6 @@
             <div class="page-head__actions">
               <button class="btn btn--secondary" type="button" data-backup>${I("download")} Baixar cópia</button>
               <label class="btn btn--secondary">${I("upload")} Restaurar cópia<input type="file" accept="application/json,.json" hidden data-restore></label>
-              ${demoCount ? `<button class="btn btn--secondary" type="button" data-clear-demo>${I("trash")} Apagar exemplos (${demoCount})</button>` : ""}
             </div>
           </div>
         </section>`,
@@ -1379,13 +1378,6 @@
         root.addEventListener("click", async (e) => {
           if (e.target.closest("[data-backup]")) download(`essenza-copia-${todayISO()}.json`, S.exportJSON(), "application/json");
           if (e.target.closest("[data-install]") && installPrompt) { installPrompt.prompt(); installPrompt = null; }
-          if (e.target.closest("[data-clear-demo]")) {
-            if (await confirmBox({ title: "Apagar os exemplos?", text: "Os pedidos e cadastros de demonstração somem. O que veio do site continua.", ok: "Apagar", danger: true })) {
-              data.orders = data.orders.filter((o) => !o.demo);
-              data.leads = data.leads.filter((l) => !l.demo);
-              save("Exemplos apagados."); route();
-            }
-          }
         });
         $("[data-restore]", root).addEventListener("change", async (e) => {
           const file = e.target.files[0];
@@ -1487,6 +1479,15 @@
         </section>
 
         <section class="card mt">
+          <div class="card__head"><h2>Zerar testes</h2></div>
+          <div class="card__body form">
+            <p class="muted">Antes de entregar ao cliente: apaga os pedidos e os cadastros da lista VIP feitos em teste e volta os usos dos cupons para zero. Produtos, cupons e configurações continuam.</p>
+            <p><strong>${data.orders.length}</strong> ${data.orders.length === 1 ? "pedido" : "pedidos"} · <strong>${data.leads.length}</strong> ${data.leads.length === 1 ? "cadastro" : "cadastros"} na lista VIP</p>
+            <button class="btn btn--danger" type="button" data-zero style="justify-self:start" ${data.orders.length || data.leads.length || data.coupons.some((c) => c.used) ? "" : "disabled"}>${I("trash")} Zerar pedidos e clientes</button>
+          </div>
+        </section>
+
+        <section class="card mt">
           <div class="card__head"><h2>Senha de administrador</h2></div>
           <div class="card__body form">
             <div class="row row--2">
@@ -1538,6 +1539,13 @@
           }
           const pay = t.closest("[data-pay]"); if (pay) { b.installments[+pay.dataset.pay].paidAt = todayISO(); save("Parcela marcada como paga."); route(); }
           const unpay = t.closest("[data-unpay]"); if (unpay) { b.installments[+unpay.dataset.unpay].paidAt = ""; save("Pagamento desfeito."); route(); }
+          if (t.closest("[data-zero]")) {
+            if (await confirmBox({ title: "Zerar pedidos e clientes?", text: "Todos os pedidos e cadastros da lista VIP serão apagados. Não dá para desfazer.", ok: "Zerar", danger: true })) {
+              data.orders = []; data.leads = [];
+              data.coupons.forEach((c) => { c.used = 0; });
+              save("Pronto: pedidos e clientes zerados."); route();
+            }
+          }
           if (t.closest("[data-admin-pass-save]")) {
             const v = $("[data-admin-pass]", root).value;
             if (v.length < 6) return toast("Use uma senha com pelo menos 6 caracteres.", true);
