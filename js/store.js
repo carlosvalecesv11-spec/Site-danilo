@@ -147,7 +147,7 @@
         document.title = `${data.config.brand || "Essenza"} · ${data.site.title}`;
         document.body.className = "is-suspended";
         document.body.innerHTML = `
-          <main style="min-height:100vh;display:grid;place-items:center;padding:2rem;text-align:center;background:#e9dabd;color:#231f1a;font-family:Jost,system-ui,sans-serif">
+          <main style="min-height:100vh;display:grid;place-items:center;padding:2rem;text-align:center;background:#efdfc6;color:#231f1a;font-family:Jost,system-ui,sans-serif">
             <div style="max-width:28rem">
               <img src="assets/logo-escuro.png" alt="${data.config.brand || "Essenza"}" style="width:170px;margin:0 auto 2rem;display:block">
               <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:2.2rem;margin:0 0 .8rem">${esc(data.site.title)}</h1>

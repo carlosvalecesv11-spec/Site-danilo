@@ -4,13 +4,13 @@
 
 :root {
   /* Tema areia dourada (cor do botão, um pouco mais clara). Para ajustar o tom, mexa só aqui. */
-  --bg: #e9dabd;        /* areia dourada (fundo principal) */
-  --bg-rgb: 233, 218, 189; /* mesma cor de --bg em RGB (usada nas transparências) */
-  --hi-rgb: 246, 238, 222; /* brilho claro dos fundos ilustrados */
-  --bg-2: #e3d1b0;      /* seções alternadas */
-  --bg-3: #dcc8a3;      /* banner, rodapé */
-  --surface: #f1e6d0;   /* fundo dos cards (centro) */
-  --surface-2: #e0cca8; /* fundo dos cards (borda) */
+  --bg: #efdfc6;        /* creme areia (fundo principal, cor enviada pelo cliente) */
+  --bg-rgb: 239, 223, 198; /* mesma cor de --bg em RGB (usada nas transparências) */
+  --hi-rgb: 250, 243, 231; /* brilho claro dos fundos ilustrados */
+  --bg-2: #e9d6b9;      /* seções alternadas */
+  --bg-3: #e2cdac;      /* banner, rodapé */
+  --surface: #f7ebd9;   /* fundo dos cards (centro) */
+  --surface-2: #e6d1b1; /* fundo dos cards (borda) */
   --espresso: #2b241c;  /* contraste escuro (barra de anúncios) */
   --line: rgba(110, 81, 38, 0.38);
   --line-soft: rgba(70, 48, 15, 0.14);
@@ -410,7 +410,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hero__media--1 {
   background:
     radial-gradient(ellipse 60% 70% at 72% 38%, rgba(var(--hi-rgb), 0.85), transparent 65%),
-    linear-gradient(115deg, #f2e8d4 0%, #e9dabd 45%, #d8c29b 100%);
+    linear-gradient(115deg, #f6ecdd 0%, #efdfc6 45%, #dec7a4 100%);
 }
 .hero__media--1::before {
   background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.55) 47%, rgba(255, 255, 255, 0.15) 55%, transparent 62%);
@@ -418,7 +418,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hero__media--2 {
   background:
     radial-gradient(ellipse 55% 65% at 70% 45%, rgba(var(--hi-rgb), 0.9), transparent 70%),
-    linear-gradient(160deg, #dcc7a2 0%, #ebdec4 55%, #f2e8d4 100%);
+    linear-gradient(160deg, #dcc7a2 0%, #ebdec4 55%, #f6ecdd 100%);
 }
 .hero__media--2::before {
   background: repeating-linear-gradient(105deg, transparent 0 140px, rgba(176, 138, 82, 0.06) 140px 200px);
@@ -426,7 +426,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hero__media--3 {
   background:
     radial-gradient(circle at 68% 48%, rgba(var(--hi-rgb), 0.9), transparent 42%),
-    linear-gradient(200deg, #d8c29b 0%, #e9dabd 60%, #f2e8d4 100%);
+    linear-gradient(200deg, #dec7a4 0%, #efdfc6 60%, #f6ecdd 100%);
 }
 
 /* Foto real (quando existir) */

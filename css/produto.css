@@ -213,7 +213,7 @@
   overflow: hidden;
   border: 1px solid var(--line-soft);
   background:
-    radial-gradient(circle at 70% 40%, color-mix(in srgb, var(--tint, #ccc) 22%, #f2e8d4) 0%, var(--surface-2) 72%);
+    radial-gradient(circle at 70% 40%, color-mix(in srgb, var(--tint, #ccc) 22%, #f6ecdd) 0%, var(--surface-2) 72%);
 }
 .pdp-feature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pdp-feature__art { position: absolute; right: -18%; top: -10%; width: 85%; opacity: 0.9; transform: rotate(-12deg); }

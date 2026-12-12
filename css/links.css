@@ -3,10 +3,10 @@
    Mesmas cores do site (tema areia dourada).
    ========================================================================== */
 :root {
-  --bg: #e9dabd;
-  --bg-2: #e3d1b0;
-  --surface: #f1e6d0;
-  --surface-2: #e0cca8;
+  --bg: #efdfc6;
+  --bg-2: #e9d6b9;
+  --surface: #f7ebd9;
+  --surface-2: #e6d1b1;
   --espresso: #2b241c;
   --line: rgba(110, 81, 38, 0.38);
   --line-soft: rgba(70, 48, 15, 0.14);
@@ -25,7 +25,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100vh;
   background:
-    radial-gradient(120% 60% at 50% 0%, rgba(246, 238, 222, 0.9), transparent 60%),
+    radial-gradient(120% 60% at 50% 0%, rgba(250, 243, 231, 0.9), transparent 60%),
     var(--bg);
   color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -97,7 +97,7 @@ h1, h2, p { margin: 0; }
 /* ---------- Cupom ---------- */
 .coupon {
   text-align: center; padding: 1.3rem 1.1rem 1.1rem; border-radius: 16px;
-  border: 1px dashed var(--line); background: rgba(241, 230, 208, 0.55); display: grid; gap: 0.35rem; justify-items: center;
+  border: 1px dashed var(--line); background: rgba(247, 235, 217, 0.55); display: grid; gap: 0.35rem; justify-items: center;
 }
 .coupon[hidden] { display: none; }
 .coupon__eyebrow { font-size: 0.62rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); }
@@ -115,7 +115,7 @@ h1, h2, p { margin: 0; }
 .cats, .news { margin-top: 0.8rem; display: grid; gap: 0.7rem; }
 .cats__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 0.55rem; }
 .cat { flex: 0 0 calc((100% - 1.1rem) / 3); display: grid; justify-items: center; gap: 0.35rem; text-align: center; }
-.cat__art { width: 100%; aspect-ratio: 1; border-radius: 14px; background: radial-gradient(80% 80% at 50% 35%, #f6eede, var(--surface-2)); border: 1px solid var(--line-soft); display: grid; place-items: center; padding: 10%; overflow: hidden; transition: transform 0.4s var(--ease); }
+.cat__art { width: 100%; aspect-ratio: 1; border-radius: 14px; background: radial-gradient(80% 80% at 50% 35%, #faf3e7, var(--surface-2)); border: 1px solid var(--line-soft); display: grid; place-items: center; padding: 10%; overflow: hidden; transition: transform 0.4s var(--ease); }
 .cat:hover .cat__art { transform: translateY(-2px); }
 .cat__art svg { width: 100%; height: 100%; }
 .cat__name { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -125,7 +125,7 @@ h1, h2, p { margin: 0; }
 .news__row { display: grid; grid-auto-flow: column; grid-auto-columns: 42%; gap: 0.65rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.15rem; padding-bottom: 0.4rem; margin: 0 -1.15rem; padding-inline: 1.15rem; scrollbar-width: none; }
 .news__row::-webkit-scrollbar { display: none; }
 .prod { scroll-snap-align: start; display: grid; gap: 0.25rem; }
-.prod__media { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; display: grid; place-items: center; padding: 12%; background: radial-gradient(80% 70% at 50% 35%, #f6eede, var(--surface-2)); border: 1px solid var(--line-soft); }
+.prod__media { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; display: grid; place-items: center; padding: 12%; background: radial-gradient(80% 70% at 50% 35%, #faf3e7, var(--surface-2)); border: 1px solid var(--line-soft); }
 .prod__media svg { width: 100%; height: 100%; }
 .prod__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .prod__badge { position: absolute; top: 0.5rem; left: 0.5rem; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; background: var(--espresso); color: var(--gold-pale); padding: 0.25rem 0.5rem; border-radius: 999px; }
