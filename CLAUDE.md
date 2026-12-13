@@ -12,7 +12,7 @@ Objetivo agora: um site bonito para apresentar ao cliente. O painel administrati
 - Versões com fundo transparente: `assets/logo.png` / `assets/emblem.png` (dourado claro, para fundo escuro) e `assets/logo-escuro.png` / `assets/emblem-escuro.png` (bronze, para fundo claro).
 
 ## Identidade visual
-- **Tema areia dourada (pedido do cliente: "mais claro, tipo um creme" → "troca pra branco" → "coloca na cor do botão só que um pouco mais claro" → imagem enviada com a cor exata).** Fundo creme areia (#EFDFC6, cor da imagem do cliente), seções alternando com #E9D6B9 / #E2CDAC, cards #F7EBD9. Texto quase preto quente (#231F1A). Só a barra de anúncios fica escura (espresso #2B241C).
+- **Tema areia dourada (pedido do cliente: "mais claro, tipo um creme" → "troca pra branco" → "coloca na cor do botão só que um pouco mais claro" → imagem enviada com a cor exata).** Fundo creme claro (#F3E7D4: a cor da imagem do cliente, #EFDFC6, um pouco mais leve a pedido), seções alternando com #EFE0CB / #E9DAC1, cards #F9F0E3. Texto quase preto quente (#231F1A). Só a barra de anúncios fica escura (espresso #2B241C).
 - Destaque: dourado/bege do logo (aprox. #C8A96A, #D9C29A, #B8935A); sobre a areia, textos e ícones em dourado escuro (#6E5126). Botões dourados com texto escuro, contorno fino e sombra suave para destacar do fundo.
 - As cores ficam nas variáveis do topo de `css/style.css` (`--bg`, `--bg-2`, `--surface`, `--accent`…): para ajustar o tom, mexer só lá.
 - Títulos: serifada elegante (ex.: Cormorant Garamond ou Playfair Display), caixa alta com letter-spacing nos rótulos.
